@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { type RootState } from '../store/store';
 import { logout } from '../store/features/authSlice';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { BookOpen, LayoutDashboard, CheckSquare, RefreshCw, XSquare, LogOut, Library, BookMarked, RotateCcw, Users } from 'lucide-react';
+import { BookOpen, LayoutDashboard, CheckSquare, RefreshCw, XSquare, LogOut, Library, BookMarked, RotateCcw, Users, IndianRupee } from 'lucide-react';
 
 export const Layout: React.FC = () => {
   const { user } = useSelector((state: RootState) => state.auth);
@@ -18,8 +18,10 @@ export const Layout: React.FC = () => {
     { name: 'Return Book', path: '/return-book', icon: RefreshCw },
     { name: 'Issued Books List', path: '/issued-books', icon: BookMarked },
     { name: 'Returned Books List', path: '/returned-books', icon: RotateCcw },
+    { name: 'Fines & Penalties', path: '/fines', icon: IndianRupee },
     { name: 'Missing Books', path: '/missing-books', icon: XSquare },
   ];
+
 
   return (
     <div className="flex h-screen bg-[#f3f4f6]">

@@ -13,6 +13,7 @@ import { Books } from './pages/Books';
 import { IssuedBooks } from './pages/IssuedBooks';
 import { ReturnedBooks } from './pages/ReturnedBooks';
 import { Students } from './pages/Students';
+import { Fines } from './pages/Fines';
 import { ToastContainer } from './components/ui/Toast';
 import type { JSX } from 'react';
 
@@ -40,11 +41,13 @@ function App() {
           <Route path="books" element={<Books />} />
           <Route path="issued-books" element={<IssuedBooks />} />
           <Route path="returned-books" element={<ReturnedBooks />} />
+          <Route path="fines" element={<Fines />} />
         </Route>
       </Routes>
       <ToastContainer />
     </BrowserRouter>
   );
 }
+
 
 export default App;

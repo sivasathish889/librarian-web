@@ -33,8 +33,9 @@ const baseQuery = fetchBaseQuery({
 export const apiSlice = createApi({
   reducerPath: 'api',
   baseQuery,
-  tagTypes: ['Students', 'Books', 'Transactions', 'Dashboard'],
+  tagTypes: ['Students', 'Books', 'Transactions', 'Dashboard', 'Fines'],
   endpoints: (builder) => ({
+
     // Student search with separate filters
     searchStudents: builder.query<any[], { registerNumber?: string; name?: string; department?: string }>({
       query: (filters) => {
@@ -234,6 +235,50 @@ export const apiSlice = createApi({
       invalidatesTags: ['Books', 'Transactions', 'Dashboard'],
     }),
 
+    // Extend due date
+    extendDueDate: builder.mutation<any, { transactionId: number; extraDays?: number; newDueDate?: string }>({
+      query: ({ transactionId, extraDays, newDueDate }) => ({
+        url: `/transactions/${transactionId}/extend-due-date`,
+        method: 'PUT',
+        body: { extraDays, newDueDate },
+      }),
+      invalidatesTags: ['Transactions', 'Fines', 'Dashboard'],
+    }),
+
+    // Get all system fines
+    getFines: builder.query<{ fineRatePerDay: number; fines: any[] }, void>({
+      query: () => '/fines',
+      providesTags: ['Fines'],
+    }),
+
+    // Mark fine as paid
+    payFine: builder.mutation<any, number>({
+      query: (id) => ({
+        url: `/fines/${id}/pay`,
+        method: 'PUT',
+      }),
+      invalidatesTags: ['Fines', 'Dashboard'],
+    }),
+
+    // Waive fine
+    waiveFine: builder.mutation<any, number>({
+      query: (id) => ({
+        url: `/fines/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Fines', 'Dashboard'],
+    }),
+
+    // Update fine config rate
+    updateFineConfig: builder.mutation<any, { amount: number }>({
+      query: (body) => ({
+        url: '/fines/config',
+        method: 'PUT',
+        body,
+      }),
+      invalidatesTags: ['Fines'],
+    }),
+
     // Login
     login: builder.mutation<{ user: any; token: string }, { email: string; password: string }>({
       query: (credentials) => ({
@@ -266,5 +311,11 @@ export const {
   useUpdateBookMutation,
   useDeleteBookMutation,
   useDeleteBulkBooksMutation,
+  useExtendDueDateMutation,
+  useGetFinesQuery,
+  usePayFineMutation,
+  useWaiveFineMutation,
+  useUpdateFineConfigMutation,
   useLoginMutation,
 } = apiSlice;
+
