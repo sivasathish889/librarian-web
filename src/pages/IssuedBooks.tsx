@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useDispatch } from 'react-redux';
 import { Card } from '../components/ui/Card';
 import { useGetIssuedBooksQuery, useExtendDueDateMutation } from '../store/features/apiSlice';
-import { showToast } from '../components/ui/Toast';
+import { addToast } from '../store/features/toastSlice';
 import {
   Search,
   BookOpen,
@@ -36,6 +37,7 @@ const DaysBadge = ({ days, isOverdue }: { days: number; isOverdue: boolean }) =>
 };
 
 export const IssuedBooks = () => {
+  const dispatch = useDispatch();
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -86,11 +88,11 @@ export const IssuedBooks = () => {
         }).unwrap();
       }
 
-      showToast('Due date successfully extended', 'success');
+      dispatch(addToast({ message: 'Due date successfully extended', type: 'success' }));
       setExtendModalTx(null);
       setCustomDate('');
     } catch (err: any) {
-      showToast(err.data?.message || 'Failed to extend due date', 'error');
+      dispatch(addToast({ message: err.data?.message || 'Failed to extend due date', type: 'error' }));
     }
   };
 
