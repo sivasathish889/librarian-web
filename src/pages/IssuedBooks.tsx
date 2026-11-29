@@ -25,8 +25,8 @@ const DaysBadge = ({ days, isOverdue }: { days: number; isOverdue: boolean }) =>
   const color = isOverdue
     ? 'bg-red-100 text-red-700'
     : days > 14
-    ? 'bg-amber-100 text-amber-700'
-    : 'bg-emerald-100 text-emerald-700';
+      ? 'bg-amber-100 text-amber-700'
+      : 'bg-emerald-100 text-emerald-700';
 
   return (
     <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-bold ${color}`}>
@@ -277,11 +277,10 @@ export const IssuedBooks = () => {
                 <button
                   key={pageNum}
                   onClick={() => handlePageChange(pageNum)}
-                  className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors ${
-                    pageNum === page
+                  className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors ${pageNum === page
                       ? 'bg-[#1e3a8a] text-white shadow-sm'
                       : 'text-slate-600 hover:bg-slate-100'
-                  }`}
+                    }`}
                 >
                   {pageNum}
                 </button>
@@ -331,11 +330,10 @@ export const IssuedBooks = () => {
                         setSelectedExtraDays(days);
                         setCustomDate('');
                       }}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all border ${
-                        selectedExtraDays === days && !customDate
+                      className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all border ${selectedExtraDays === days && !customDate
                           ? 'bg-blue-900 text-white border-blue-900 shadow-sm'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
+                        }`}
                     >
                       +{days} Days
                     </button>

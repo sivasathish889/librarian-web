@@ -48,8 +48,8 @@ export const Layout: React.FC = () => {
                 key={item.path}
                 to={item.path}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 ${isActive
-                    ? 'bg-white/15 text-white shadow-sm'
-                    : 'text-blue-100 hover:bg-white/5 hover:text-white'
+                  ? 'bg-white/15 text-white shadow-sm'
+                  : 'text-blue-100 hover:bg-white/5 hover:text-white'
                   }`}
               >
                 <Icon className={`w-5 h-5 ${isActive ? 'opacity-100' : 'opacity-70'}`} />
